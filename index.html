@@ -1,0 +1,2912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F2L - Where Fitness Feels Like Family | Kogarah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Archivo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B35;
+            --primary-dark: #E5501E;
+            --secondary: #004E89;
+            --accent: #F7B801;
+            --dark: #1A1A2E;
+            --charcoal: #0F0F1E;
+            --light: #F5F5F5;
+            --white: #FFFFFF;
+            --text: #2D2D2D;
+            --text-light: #6B6B6B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Archivo', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMATIONS ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: var(--dark);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            font-weight: bold;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: rotate(-5deg) scale(1.1);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .logo-tagline {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.75rem;
+            background: var(--primary);
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.75rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            color: var(--primary);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--dark) 100%);
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,107,53,0.1)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.3), transparent);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .hero-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(247, 184, 1, 0.2), transparent);
+            bottom: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .hero-shape:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(0, 78, 137, 0.2), transparent);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 4s;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 107, 53, 0.2);
+            border: 2px solid var(--primary);
+            border-radius: 30px;
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-content h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 5rem;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            box-shadow: 0 6px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 107, 53, 0.6);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(-1px);
+        }
+
+        /* ========== STATS ========== */
+        .stats {
+            background: var(--primary);
+            padding: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><path d="M30 0l30 30-30 30-30-30z" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-card {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .stat-card:nth-child(1)::before {
+            content: '🏆';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card:nth-child(2)::before {
+            content: '👥';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card:nth-child(3)::before {
+            content: '💪';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card:nth-child(4)::before {
+            content: '❤️';
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* ========== ABOUT ========== */
+        .about {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            line-height: 1.1;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-item h3 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: var(--primary);
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-badge-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 0.25rem;
+        }
+
+        .about-badge-label {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        /* ========== SCHEDULE ========== */
+        .schedule {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .schedule-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 30px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .schedule-day {
+            background: var(--light);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-day:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .schedule-day-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .schedule-class {
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .schedule-class:last-child {
+            margin-bottom: 0;
+        }
+
+        .schedule-class:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+        }
+
+        .schedule-time {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .schedule-time i {
+            color: var(--primary);
+        }
+
+        .schedule-class-name {
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.25rem;
+        }
+
+        .schedule-trainer {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .schedule-closed {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* ========== PROGRAMS ========== */
+        .programs {
+            padding: 6rem 2rem;
+            background: var(--dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .programs::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,107,53,0.05)" stroke-width="2"/></svg>');
+            opacity: 0.3;
+        }
+
+        .programs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .programs-container .section-label {
+            background: rgba(255, 107, 53, 0.2);
+        }
+
+        .programs-container .section-title {
+            color: var(--white);
+        }
+
+        .programs-container .section-subtitle {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(320px, 1fr));
+            grid-auto-flow: column;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 2rem;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .programs-grid::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .programs-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .programs-grid::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .programs-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        @media (min-width: 1200px) {
+            .programs-container {
+                max-width: 1100px;
+            }
+
+            .events {
+                overflow: hidden;
+            }
+
+            .events .events-container {
+                max-width: 1100px;
+            }
+        }
+
+        @media (max-width: 1199px) {
+            .programs-grid {
+                grid-template-columns: repeat(4, minmax(280px, 1fr));
+            }
+
+            .events .event-content > div {
+                grid-template-columns: repeat(4, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .programs-grid {
+                grid-template-columns: repeat(4, minmax(260px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .program-card {
+                min-width: 260px;
+                padding: 2rem;
+            }
+
+            .events .event-content > div {
+                grid-template-columns: repeat(4, minmax(280px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .events .event-content > div > div {
+                min-width: 280px;
+            }
+        }
+
+        /* ========== EVENTS SECTION ========== */
+        .events .event-content > div {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) rgba(0,0,0,0.1);
+        }
+
+        .events .event-content > div::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .events .event-content > div::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .events .event-content > div::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .events .event-content > div::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        @media (min-width: 1200px) {
+            .events-container {
+                max-width: 1100px;
+            }
+        }
+
+        .event-tab {
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .event-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .event-content > div > div {
+            transition: all 0.3s ease;
+        }
+
+        .event-content > div > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: var(--primary);
+        }
+
+        @media (max-width: 640px) {
+            .event-tab {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-badge {
+                font-size: 0.75rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .stat-label {
+                font-size: 0.85rem;
+            }
+        }
+
+        .program-card {
+            background: var(--charcoal);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 107, 53, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-width: 320px;
+            flex-shrink: 0;
+            scroll-snap-align: start;
+        }
+
+        .program-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .program-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            border-radius: 0 20px 0 100%;
+        }
+
+        .program-card:nth-child(1)::after {
+            background-image: url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=300&h=300&fit=crop&q=80');
+        }
+
+        .program-card:nth-child(2)::after {
+            background-image: url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=300&h=300&fit=crop&q=80');
+        }
+
+        .program-card:nth-child(3)::after {
+            background-image: url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=300&h=300&fit=crop&q=80');
+        }
+
+        .program-card:nth-child(4)::after {
+            background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=300&h=300&fit=crop&q=80');
+        }
+
+        .program-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .program-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .program-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .program-card p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .program-benefits {
+            list-style: none;
+        }
+
+        .program-benefits li {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .program-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* ========== GALLERY ========== */
+        .gallery {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-container > div > div {
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) rgba(0,0,0,0.1);
+        }
+
+        .gallery-container > div > div::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .gallery-container > div > div::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+        }
+
+        .gallery-container > div > div::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        .gallery-container > div > div::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+
+        .gallery-container > div > div > div:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (min-width: 1200px) {
+            .gallery-container {
+                max-width: 1100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gallery-container > div > div {
+                grid-template-columns: repeat(6, minmax(280px, 1fr));
+                gap: 1rem;
+            }
+
+            .gallery-container > div > div > div {
+                min-width: 280px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gallery {
+                padding: 4rem 1rem;
+            }
+
+            .gallery-container > div > div {
+                grid-template-columns: repeat(6, minmax(260px, 1fr));
+                gap: 1rem;
+            }
+
+            .gallery-container > div > div > div {
+                min-width: 260px;
+            }
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.9), rgba(247, 184, 1, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        /* Testimonial hover effects */
+        .testimonial-card:hover {
+            border-color: var(--primary) !important;
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.2);
+        }
+
+        /* ========== CONTACT ========== */
+        .contact {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .contact-item:hover .contact-item-icon,
+        .contact-item:hover .contact-item-label,
+        .contact-item:hover .contact-item-value {
+            color: var(--white);
+        }
+
+        .contact-item-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item-value {
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-form {
+            background: var(--dark);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .contact-form h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--white);
+            font-family: 'Archivo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--charcoal);
+            padding: 4rem 2rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-about p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 107, 53, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-section h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 968px) {
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 300px;
+                height: 100vh;
+                background: var(--dark);
+                flex-direction: column;
+                padding: 6rem 2rem 2rem;
+                gap: 2rem;
+                transition: right 0.3s ease;
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .nav-cta {
+                padding: 1rem 2rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 3.5rem;
+            }
+
+            .about-container,
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .header-content {
+                padding: 1rem;
+            }
+
+            .logo-img {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .logo-main {
+                font-size: 1.5rem;
+            }
+
+            .logo-tagline {
+                font-size: 0.65rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .about-content h2,
+            .contact-info h2 {
+                font-size: 2.5rem;
+            }
+
+            .schedule-grid,
+            .programs-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* ========== UTILITIES ========== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 997;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* ========== WHATSAPP FLOAT BUTTON ========== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: #25D366;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-family: 'Archivo', sans-serif;
+        }
+
+        .whatsapp-float i {
+            font-size: 1.5rem;
+        }
+
+        .whatsapp-float:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.7);
+        }
+
+        @media (max-width: 640px) {
+            .whatsapp-float {
+                bottom: 4.5rem;
+                right: 1rem;
+                padding: 0.65rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .whatsapp-float i {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* ========== STICKY BOOK NOW BAR ========== */
+        .sticky-cta {
+            position: fixed;
+            bottom: -100px;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            padding: 1rem 2rem;
+            z-index: 998;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+            transition: bottom 0.3s ease;
+        }
+
+        .sticky-cta.visible {
+            bottom: 0;
+        }
+
+        .sticky-cta-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-direction: row-reverse;
+        }
+
+        .sticky-cta-text {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .sticky-cta-text small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 640px) {
+            .sticky-cta {
+                padding: 0.5rem 0.75rem;
+            }
+
+            .sticky-cta-content {
+                flex-direction: row-reverse;
+                gap: 0.5rem;
+            }
+
+            .sticky-cta-text {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+
+            .sticky-cta-text small {
+                display: none;
+            }
+
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.75rem;
+            }
+
+            .scroll-to-top.with-sticky {
+                bottom: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo-container">
+                <div class="logo-img">F2L</div>
+                <div class="logo-text">
+                    <div class="logo-main">FUNCTIONAL 2 LIVE</div>
+                    <div class="logo-tagline">Where Fitness Feels Like Family</div>
+                </div>
+            </a>
+            <nav id="nav">
+                <a href="#about">About</a>
+                <a href="#programs">Programs</a>
+                <a href="#events">Events</a>
+                <a href="#schedule">Schedule</a>
+                <a href="#testimonials">Reviews</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact" class="nav-cta">Join Now</a>
+            </nav>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        <div class="hero-bg-image" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=1080&fit=crop&q=80') center/cover; opacity: 0.15;"></div>
+        <div class="hero-shapes">
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+            <div class="hero-shape"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">Est. 2014 • Kogarah</div>
+            <h1>Become a <span class="hero-highlight">Better Version</span> of You</h1>
+            <p>Join our community-focused fitness family in Kogarah. Expert training, personalized programs, and lasting results.</p>
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.15); padding: 0.75rem 1.5rem; border-radius: 50px; backdrop-filter: blur(10px); transition: all 0.3s ease;">
+                    <div style="display: flex; gap: 0.25rem;">
+                        <i class="fas fa-star" style="color: var(--accent);"></i>
+                        <i class="fas fa-star" style="color: var(--accent);"></i>
+                        <i class="fas fa-star" style="color: var(--accent);"></i>
+                        <i class="fas fa-star" style="color: var(--accent);"></i>
+                        <i class="fas fa-star" style="color: var(--accent);"></i>
+                    </div>
+                    <span style="color: var(--white); font-weight: 700; font-size: 1.1rem;">5.0</span>
+                    <span style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">• 50+ Google Reviews</span>
+                </a>
+                <div style="background: rgba(255, 255, 255, 0.15); padding: 0.75rem 1.5rem; border-radius: 50px; backdrop-filter: blur(10px); color: var(--white); font-weight: 600;">
+                    <i class="fas fa-users"></i> 1,500+ Members Transformed
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#contact" onclick="scrollToContact(event)" class="btn btn-primary">
+                    <i class="fas fa-fire"></i> Start Your Journey
+                </a>
+                <a href="#programs" class="btn btn-secondary">
+                    <i class="fas fa-dumbbell"></i> Our Programs
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number">10</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1500</div>
+                <div class="stat-label">Members Transformed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50</div>
+                <div class="stat-label">Weekly Classes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100</div>
+                <div class="stat-label">5-Star Reviews</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>Where Fitness Feels Like Family</h2>
+                <p>Founded in 2014, F2L is more than just a gym – it's a community dedicated to helping you achieve your health and fitness goals. Located in Kogarah, we provide result-based fitness training in a supportive environment where everyone wants to see you succeed.</p>
+                <p>Our programs are designed for lasting results, not quick fixes. We provide the coaching, tools, support, and accountability you need to make real, sustainable changes to your lifestyle.</p>
+                
+                <!-- Goal Sheet CTA -->
+                <div style="background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 2rem; border-radius: 15px; margin: 2rem 0; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; right: 0; width: 150px; height: 150px; background: rgba(255,255,255,0.1); border-radius: 50%; transform: translate(30%, -30%);"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <i class="fas fa-gift" style="font-size: 2rem; color: var(--white);"></i>
+                            <span style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; color: var(--white); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Free Download</span>
+                        </div>
+                        <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--white); margin-bottom: 0.75rem; letter-spacing: 1px;">Get Our Fitness Goal Sheet</h3>
+                        <p style="color: rgba(255,255,255,0.95); margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.6;">Discover how we track real goals and create personalized roadmaps for lasting transformation. Used by 1,500+ successful members!</p>
+                        <a href="#contact" class="btn btn-primary" style="background: var(--white); color: var(--primary); display: inline-flex; align-items: center; gap: 0.75rem; box-shadow: 0 4px 15px rgba(0,0,0,0.2);" onclick="scrollToContact(event)">
+                            <i class="fas fa-download"></i> Download Free Goal Sheet
+                        </a>
+                    </div>
+                </div>
+
+                <div class="about-features">
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <h3>Community First</h3>
+                        <p>Train with like-minded people who support each other</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-dumbbell"></i>
+                        <h3>Expert Coaching</h3>
+                        <p>Certified trainers dedicated to your success</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Real Results</h3>
+                        <p>Programs designed for lasting transformation</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-heart"></i>
+                        <h3>Personalized Care</h3>
+                        <p>You're more than a number – you're family</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&h=600&fit=crop&q=80" alt="F2L Gym Community">
+                <div class="about-badge">
+                    <div class="about-badge-text">10 Years</div>
+                    <div class="about-badge-label">Serving Kogarah</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="programs-container">
+            <div class="section-header">
+                <div class="section-label">What We Offer</div>
+                <h2 class="section-title">Our Programs</h2>
+                <p class="section-subtitle">Choose the perfect program to match your goals and fitness level</p>
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-top: 1rem;">
+                    <i class="fas fa-arrow-right" style="margin-right: 0.5rem;"></i>Scroll to see all programs
+                </p>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">👥</div>
+                    <h3>Group Training</h3>
+                    <p>Transform together with our high-energy group sessions combining strength and conditioning in a supportive community.</p>
+                    <ul class="program-benefits">
+                        <li>Small groups (max 12 people)</li>
+                        <li>Personalized modifications</li>
+                        <li>Community motivation</li>
+                        <li>All fitness levels welcome</li>
+                    </ul>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🥊</div>
+                    <h3>BoxFit Elite</h3>
+                    <p>Dynamic boxing training that combines cardio intensity with strength work for a full-body transformation.</p>
+                    <ul class="program-benefits">
+                        <li>Cardio & strength combined</li>
+                        <li>Stress relief through movement</li>
+                        <li>Improved coordination</li>
+                        <li>High-intensity calorie burn</li>
+                    </ul>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🧘</div>
+                    <h3>Mat Pilates</h3>
+                    <p>Low-impact, high-result training focusing on core strength, flexibility, and mind-body connection.</p>
+                    <ul class="program-benefits">
+                        <li>Core strengthening</li>
+                        <li>Improved flexibility</li>
+                        <li>Better posture</li>
+                        <li>Injury rehabilitation support</li>
+                    </ul>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">🕉️</div>
+                    <h3>Yoga Classes</h3>
+                    <p>Find balance, build strength, and reduce stress through mindful movement and breathing practices.</p>
+                    <ul class="program-benefits">
+                        <li>Stress reduction</li>
+                        <li>Enhanced flexibility</li>
+                        <li>Mental clarity</li>
+                        <li>All levels welcome</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events" id="events" style="padding: 6rem 2rem; background: var(--white);">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-label">Join The Fun</div>
+                <h2 class="section-title">F2L Events & Achievements</h2>
+                <p class="section-subtitle">More than a gym - we're a community that trains, competes, and celebrates together</p>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">
+                    <i class="fas fa-arrow-right" style="margin-right: 0.5rem;"></i>Scroll to see all events
+                </p>
+            </div>
+
+            <!-- Event Tabs -->
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;">
+                <button class="event-tab active" data-tab="upcoming" style="padding: 1rem 2.5rem; border: 2px solid var(--primary); background: var(--primary); color: var(--white); border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;">
+                    <i class="fas fa-calendar-plus"></i> Upcoming Events
+                </button>
+                <button class="event-tab" data-tab="past" style="padding: 1rem 2.5rem; border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 50px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;">
+                    <i class="fas fa-trophy"></i> Past Achievements
+                </button>
+            </div>
+
+            <!-- Upcoming Events Content -->
+            <div class="event-content" id="upcoming-content">
+                <div style="display: grid; grid-template-columns: repeat(4, minmax(320px, 1fr)); grid-auto-flow: column; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2rem; -webkit-overflow-scrolling: touch;">
+                    
+                    <!-- Event 1: Hyrox -->
+                    <div style="background: var(--light); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 2px solid transparent; min-width: 320px; flex-shrink: 0; scroll-snap-align: start;">
+                        <div style="height: 200px; background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(247,184,1,0.9)), url('https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&h=400&fit=crop&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: var(--white); padding: 0.5rem 1rem; border-radius: 30px; font-weight: 700; color: var(--primary); font-size: 0.85rem;">
+                                <i class="fas fa-calendar"></i> March 2026
+                            </div>
+                            <div style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-size: 0.85rem; font-weight: 600;">
+                                <i class="fas fa-users"></i> Team Event
+                            </div>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 0.5rem; letter-spacing: 1px;">Hyrox Competition</h3>
+                            <p style="color: var(--text); margin-bottom: 1rem; line-height: 1.6;">Team F2L is competing! Join us or come cheer. The ultimate fitness race combining running and functional workouts.</p>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i>
+                                    Sydney Olympic Park
+                                </div>
+                            </div>
+                            <a href="#contact" onclick="scrollToContact(event)" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary); color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+                                <i class="fas fa-user-plus"></i> Join the Team
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Event 2: Body Scan -->
+                    <div style="background: var(--light); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 2px solid transparent; min-width: 320px; flex-shrink: 0; scroll-snap-align: start;">
+                        <div style="height: 200px; background: linear-gradient(135deg, rgba(0,78,137,0.9), rgba(0,168,232,0.9)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600&h=400&fit=crop&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: var(--white); padding: 0.5rem 1rem; border-radius: 30px; font-weight: 700; color: var(--secondary); font-size: 0.85rem;">
+                                <i class="fas fa-calendar"></i> Monthly
+                            </div>
+                            <div style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-size: 0.85rem; font-weight: 600;">
+                                <i class="fas fa-chart-line"></i> Track Progress
+                            </div>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 0.5rem; letter-spacing: 1px;">Body Scan Day</h3>
+                            <p style="color: var(--text); margin-bottom: 1rem; line-height: 1.6;">Professional body composition analysis. Track your progress with precise measurements and personalized insights.</p>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <i class="fas fa-clock" style="color: var(--primary);"></i>
+                                    First Saturday
+                                </div>
+                            </div>
+                            <a href="#contact" onclick="scrollToContact(event)" style="display: inline-flex; align-items: center; gap: 0.5rem; background: var(--secondary); color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+                                <i class="fas fa-calendar-check"></i> Book Your Scan
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Event 3: Half Marathon Training -->
+                    <div style="background: var(--light); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 2px solid transparent; min-width: 320px; flex-shrink: 0; scroll-snap-align: start;">
+                        <div style="height: 200px; background: linear-gradient(135deg, rgba(157,78,221,0.9), rgba(199,125,255,0.9)), url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=600&h=400&fit=crop&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: var(--white); padding: 0.5rem 1rem; border-radius: 30px; font-weight: 700; color: #9D4EDD; font-size: 0.85rem;">
+                                <i class="fas fa-calendar"></i> Feb 2026
+                            </div>
+                            <div style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-size: 0.85rem; font-weight: 600;">
+                                <i class="fas fa-running"></i> All Levels
+                            </div>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 0.5rem; letter-spacing: 1px;">Half Marathon Group</h3>
+                            <p style="color: var(--text); margin-bottom: 1rem; line-height: 1.6;">Train together, race together. 12-week progressive program for all fitness levels. Make running fun!</p>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <i class="fas fa-users" style="color: var(--primary);"></i>
+                                    15 spots left
+                                </div>
+                            </div>
+                            <a href="#contact" onclick="scrollToContact(event)" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #9D4EDD; color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+                                <i class="fas fa-shoe-prints"></i> Join Training
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Event 4: Summer Camp -->
+                    <div style="background: var(--light); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease; border: 2px solid transparent; min-width: 320px; flex-shrink: 0; scroll-snap-align: start;">
+                        <div style="height: 200px; background: linear-gradient(135deg, rgba(6,167,125,0.9), rgba(120,200,0,0.9)), url('https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=600&h=400&fit=crop&q=80'); background-size: cover; background-position: center; position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: var(--accent); padding: 0.5rem 1rem; border-radius: 30px; font-weight: 700; color: var(--dark); font-size: 0.85rem;">
+                                <i class="fas fa-fire"></i> Limited Spots
+                            </div>
+                            <div style="position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.7); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-size: 0.85rem; font-weight: 600;">
+                                <i class="fas fa-campground"></i> Weekend Retreat
+                            </div>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--dark); margin-bottom: 0.5rem; letter-spacing: 1px;">F2L Summer Camp</h3>
+                            <p style="color: var(--text); margin-bottom: 1rem; line-height: 1.6;">Weekend fitness retreat with the F2L family. Workouts, wellness, and bonding in nature. Unforgettable experience!</p>
+                            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <i class="fas fa-calendar" style="color: var(--primary);"></i>
+                                    Jan 20-22, 2026
+                                </div>
+                            </div>
+                            <a href="#contact" onclick="scrollToContact(event)" style="display: inline-flex; align-items: center; gap: 0.5rem; background: #06A77D; color: white; padding: 0.75rem 1.5rem; border-radius: 30px; text-decoration: none; font-weight: 700; transition: all 0.3s ease;">
+                                <i class="fas fa-tent"></i> Join the Challenge
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Past Achievements Content -->
+            <div class="event-content" id="past-content" style="display: none;">
+                
+                <!-- Achievement 1: City2Surf -->
+                <div style="background: linear-gradient(135deg, var(--dark), var(--charcoal)); border-radius: 20px; padding: 3rem; margin-bottom: 2rem; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; right: 0; width: 300px; height: 300px; background: url('https://images.unsplash.com/photo-1452626038306-9aae5e071dd3?w=600&h=600&fit=crop&q=80') center/cover; opacity: 0.15; border-radius: 0 20px 0 50%;"></div>
+                    <div style="position: relative; z-index: 1;">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                            <div style="background: var(--accent); padding: 0.5rem 1.5rem; border-radius: 30px; font-weight: 700; color: var(--dark); font-size: 0.9rem;">
+                                <i class="fas fa-trophy"></i> COMPLETED
+                            </div>
+                            <div style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">August 2024</div>
+                        </div>
+                        <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--white); margin-bottom: 1rem; letter-spacing: 2px;">City2Surf 2024</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-bottom: 1.5rem;">
+                            <div>
+                                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--primary);">25</div>
+                                <div style="color: rgba(255,255,255,0.9); font-weight: 600;">F2L Members</div>
+                            </div>
+                            <div>
+                                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--primary);">14km</div>
+                                <div style="color: rgba(255,255,255,0.9); font-weight: 600;">Conquered</div>
+                            </div>
+                            <div>
+                                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--primary);">100%</div>
+                                <div style="color: rgba(255,255,255,0.9); font-weight: 600;">Finished Strong</div>
+                            </div>
+                        </div>
+                        <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; line-height: 1.7;">Our biggest team yet! From first-timers to seasoned runners, everyone crossed the finish line with pride. The F2L family that trains together, achieves together.</p>
+                    </div>
+                </div>
+
+                <!-- Achievement 2: Fitness Challenge Winners -->
+                <div style="background: var(--light); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="background: var(--primary); padding: 0.5rem 1.5rem; border-radius: 30px; font-weight: 700; color: white; font-size: 0.9rem;">
+                            <i class="fas fa-medal"></i> DECEMBER 2024
+                        </div>
+                    </div>
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--dark); margin-bottom: 1.5rem; letter-spacing: 2px;">40-Day Challenge Champions</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div style="background: white; padding: 2rem; border-radius: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏆</div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.3rem; margin-bottom: 0.5rem;">Male Champion</div>
+                            <div style="color: var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">Chris M.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">12kg lost • 15% body fat reduction</div>
+                        </div>
+                        <div style="background: white; padding: 2rem; border-radius: 15px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08);">
+                            <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #E63946, #F77F00); border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏆</div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.3rem; margin-bottom: 0.5rem;">Female Champion</div>
+                            <div style="color: var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 2rem; margin-bottom: 0.5rem;">Sarah K.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">8kg lost • Gained incredible strength</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievement 3: Monthly Challenges -->
+                <div style="background: white; border-radius: 20px; padding: 2.5rem; border: 2px solid var(--light);">
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--dark); margin-bottom: 2rem; letter-spacing: 2px;">Monthly Challenge Highlights</h3>
+                    <div style="display: grid; gap: 1.5rem;">
+                        <div style="display: flex; gap: 1.5rem; padding: 1.5rem; background: var(--light); border-radius: 15px; border-left: 4px solid var(--primary);">
+                            <div style="font-size: 2.5rem;">💪</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: var(--dark); font-size: 1.2rem; margin-bottom: 0.5rem;">November Burpee Blitz</div>
+                                <div style="color: var(--text); margin-bottom: 0.5rem;">2,000+ burpees completed by our members!</div>
+                                <div style="display: flex; gap: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <span><i class="fas fa-users"></i> 35 participants</span>
+                                    <span><i class="fas fa-trophy"></i> Winner: 500 burpees</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem; padding: 1.5rem; background: var(--light); border-radius: 15px; border-left: 4px solid var(--secondary);">
+                            <div style="font-size: 2.5rem;">🧘</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: var(--dark); font-size: 1.2rem; margin-bottom: 0.5rem;">October Plank Challenge</div>
+                                <div style="color: var(--text); margin-bottom: 0.5rem;">Longest hold: 8 minutes 45 seconds!</div>
+                                <div style="display: flex; gap: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <span><i class="fas fa-users"></i> 50 participants</span>
+                                    <span><i class="fas fa-fire"></i> Core strength = unlocked</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1.5rem; padding: 1.5rem; background: var(--light); border-radius: 15px; border-left: 4px solid var(--accent);">
+                            <div style="font-size: 2.5rem;">🏃</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; color: var(--dark); font-size: 1.2rem; margin-bottom: 0.5rem;">September Run Challenge</div>
+                                <div style="color: var(--text); margin-bottom: 0.5rem;">Team F2L ran 500km combined!</div>
+                                <div style="display: flex; gap: 1rem; color: var(--text-light); font-size: 0.9rem;">
+                                    <span><i class="fas fa-users"></i> 40 runners</span>
+                                    <span><i class="fas fa-route"></i> Sydney to Canberra distance</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="schedule">
+        <div class="schedule-container">
+            <div class="section-header">
+                <div class="section-label">Your Weekly Plan</div>
+                <h2 class="section-title">Class Schedule</h2>
+                <p class="section-subtitle">Find the perfect time that fits your lifestyle</p>
+            </div>
+            
+            <!-- Weekday Schedule (Compact Grid) -->
+            <div style="background: var(--light); border-radius: 20px; padding: 2.5rem; margin-bottom: 2rem;">
+                <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--dark); margin-bottom: 2rem; text-align: center; letter-spacing: 2px;">Monday - Friday</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="background: var(--primary); color: var(--white); padding: 0.75rem; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 1.1rem;">
+                            <i class="fas fa-sun"></i> Morning Sessions
+                        </div>
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 0 0 12px 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);">
+                            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;">5:30 - 10:30 AM</div>
+                            <p style="color: var(--text); margin: 0;">Group Training • Personal Training • Mat Pilates • BoxFit</p>
+                        </div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--secondary); color: var(--white); padding: 0.75rem; border-radius: 12px 12px 0 0; font-weight: 700; font-size: 1.1rem;">
+                            <i class="fas fa-moon"></i> Evening Sessions
+                        </div>
+                        <div style="background: var(--white); padding: 1.5rem; border-radius: 0 0 12px 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);">
+                            <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--secondary); margin-bottom: 0.5rem;">6:00 - 8:00 PM</div>
+                            <p style="color: var(--text); margin: 0;">Group Training • BoxFit • Yoga • Mat Pilates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekend Schedule -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); border-radius: 20px; padding: 2rem; text-align: center; color: var(--white);">
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; margin-bottom: 1rem; letter-spacing: 2px;">Saturday</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">6:30 - 9:00 AM</div>
+                    <p style="margin: 0; opacity: 0.95; font-size: 1.05rem;">Weekend Warriors • Group Training • Yoga</p>
+                </div>
+                <div style="background: var(--dark); border-radius: 20px; padding: 2rem; text-align: center; color: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                    <i class="fas fa-spa" style="font-size: 3rem; margin-bottom: 1rem; color: var(--accent);"></i>
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: 2px;">Sunday</div>
+                    <p style="margin: 0; opacity: 0.9; font-size: 1.1rem;">Rest & Recovery Day</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: var(--text-light); font-size: 1.05rem; margin-bottom: 1.5rem;"><i class="fas fa-mobile-alt"></i> Book classes easily through our mobile app</p>
+                <a href="#contact" class="btn btn-primary" style="display: inline-flex;">
+                    <i class="fas fa-calendar-check"></i> Book Your First Class
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 40 Days Challenge Banner -->
+    <section style="background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); padding: 5rem 2rem; position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&h=600&fit=crop&q=80'); background-size: cover; background-position: center; opacity: 0.15;"></div>
+        <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; text-align: center;">
+            <div style="display: inline-block; padding: 0.75rem 2rem; background: rgba(247, 184, 1, 0.3); border: 2px solid var(--accent); border-radius: 30px; color: var(--accent); font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2rem;">
+                <i class="fas fa-fire"></i> Limited Spots Available
+            </div>
+            <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--white); margin-bottom: 1.5rem; letter-spacing: 4px;">40 Days Body Transformation Challenge</h2>
+            <p style="font-size: 1.3rem; color: rgba(255, 255, 255, 0.95); margin-bottom: 2.5rem; max-width: 700px; margin-left: auto; margin-right: auto; line-height: 1.8;">
+                Transform your body and mind in just 40 days with our proven program. Includes body scanning, personalized nutrition, expert coaching, and accountability.
+            </p>
+            <div style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem;">
+                <div style="text-align: center;">
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent);">40</div>
+                    <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">Days</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent);">100%</div>
+                    <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">Support</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent);">Real</div>
+                    <div style="color: rgba(255, 255, 255, 0.9); font-weight: 600;">Results</div>
+                </div>
+            </div>
+            <a href="#contact" onclick="scrollToContact(event)" class="btn btn-primary" style="background: var(--white); color: var(--primary); box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3); font-size: 1.1rem; padding: 1.25rem 3rem;">
+                <i class="fas fa-rocket"></i> Join The Challenge
+            </a>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="gallery-container">
+            <div class="section-header">
+                <div class="section-label">Our Community</div>
+                <h2 class="section-title">See F2L in Action</h2>
+                <p class="section-subtitle">Watch our vibrant community in action - real workouts, real people, real results</p>
+                <p style="color: var(--text-light); font-size: 0.9rem; margin-top: 1rem;">
+                    <i class="fas fa-arrow-right" style="margin-right: 0.5rem;"></i>Scroll to see all videos
+                </p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(6, minmax(320px, 1fr)); grid-auto-flow: column; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2rem; margin-top: 3rem; -webkit-overflow-scrolling: touch;">
+                
+                <!-- Instagram Video 1 -->
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; background: var(--light); transition: all 0.3s ease;">
+                    <a href="https://www.instagram.com/reel/CzLFFy6JVAc/" target="_blank" style="display: block; position: relative; text-decoration: none;">
+                        <div style="position: relative; width: 100%; padding-top: 177.78%; background: linear-gradient(135deg, rgba(255,107,53,0.9), rgba(247,184,1,0.9)); overflow: hidden;">
+                            <iframe src="https://www.instagram.com/p/CzLFFy6JVAc/embed/captioned" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Instagram Video 2 -->
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; background: var(--light); transition: all 0.3s ease;">
+                    <a href="https://www.instagram.com/reel/C0Ssnc2hEID/" target="_blank" style="display: block; position: relative; text-decoration: none;">
+                        <div style="position: relative; width: 100%; padding-top: 177.78%; background: linear-gradient(135deg, rgba(0,78,137,0.9), rgba(0,168,232,0.9)); overflow: hidden;">
+                            <iframe src="https://www.instagram.com/p/C0Ssnc2hEID/embed/captioned" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Instagram Video 3 -->
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; background: var(--light); transition: all 0.3s ease;">
+                    <a href="https://www.instagram.com/reel/C5dHkdnyxPv/" target="_blank" style="display: block; position: relative; text-decoration: none;">
+                        <div style="position: relative; width: 100%; padding-top: 177.78%; background: linear-gradient(135deg, rgba(157,78,221,0.9), rgba(199,125,255,0.9)); overflow: hidden;">
+                            <iframe src="https://www.instagram.com/p/C5dHkdnyxPv/embed/captioned" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Instagram Video 4 -->
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; background: var(--light); transition: all 0.3s ease;">
+                    <a href="https://www.instagram.com/reel/C8OzrVUSjMN/" target="_blank" style="display: block; position: relative; text-decoration: none;">
+                        <div style="position: relative; width: 100%; padding-top: 177.78%; background: linear-gradient(135deg, rgba(6,167,125,0.9), rgba(120,200,0,0.9)); overflow: hidden;">
+                            <iframe src="https://www.instagram.com/p/C8OzrVUSjMN/embed/captioned" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Instagram Video 5 -->
+                <div style="border-radius: 15px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; background: var(--light); transition: all 0.3s ease;">
+                    <a href="https://www.instagram.com/reel/C6ptdQeylYs/" target="_blank" style="display: block; position: relative; text-decoration: none;">
+                        <div style="position: relative; width: 100%; padding-top: 177.78%; background: linear-gradient(135deg, rgba(214,40,40,0.9), rgba(247,127,0,0.9)); overflow: hidden;">
+                            <iframe src="https://www.instagram.com/p/C6ptdQeylYs/embed/captioned" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Follow Us CTA -->
+                <div style="border-radius: 15px; background: linear-gradient(135deg, var(--primary), var(--accent)); padding: 3rem 2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); min-width: 320px; flex-shrink: 0; scroll-snap-align: start; min-height: 500px;">
+                    <i class="fab fa-instagram" style="font-size: 4rem; color: white; margin-bottom: 1rem;"></i>
+                    <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: white; margin-bottom: 0.5rem; letter-spacing: 2px;">Follow Us</h3>
+                    <p style="color: rgba(255,255,255,0.95); margin-bottom: 1.5rem; font-size: 1.1rem;">@functional2live</p>
+                    <a href="https://www.instagram.com/functional2live/" target="_blank" style="background: white; color: var(--primary); padding: 1rem 2rem; border-radius: 30px; text-decoration: none; font-weight: 700; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 1rem;">
+                        <i class="fab fa-instagram"></i> View More Videos
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <script async src="//www.instagram.com/embed.js"></script>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials" style="padding: 6rem 2rem; background: var(--white);">
+        <div class="testimonials-container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <div class="section-label">Success Stories</div>
+                <h2 class="section-title">What Our Members Say</h2>
+                <p class="section-subtitle">Don't just take our word for it - hear from real F2L family members</p>
+            </div>
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.75rem; background: var(--light); padding: 1rem 2rem; border-radius: 50px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); transition: all 0.3s ease;">
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <div style="display: flex; gap: 0.25rem;">
+                        <i class="fas fa-star" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="fas fa-star" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="fas fa-star" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="fas fa-star" style="color: var(--accent); font-size: 1.2rem;"></i>
+                        <i class="fas fa-star" style="color: var(--accent); font-size: 1.2rem;"></i>
+                    </div>
+                    <div style="font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--dark);">5.0</div>
+                    <div style="color: var(--text-light); font-weight: 600;">Based on 50+ Google Reviews • Click to Review</div>
+                </a>
+            </div>
+            <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #FF6B35, #F7B801); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">RP</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Riti P.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Member Since 2021</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"My happy place, where I find peace and constantly work towards achieving my fitness goals. The best coach I've ever encountered. Madhya's commitment towards my involvement has made a real difference in my life and lifestyle."</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #004E89, #00A8E8); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">CM</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Chris M.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">40 Days Challenge Winner</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"This gym has completely transformed me! The trainers and members are so friendly and motivating. I joined the 40-Day Challenge, and it brought massive changes to my fitness and mindset. The support was amazing!"</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #E63946, #F77F00); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">SK</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Sarah K.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Group Training Member</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"Joining F2L has been one of the best decisions of my life. It has helped me maintain a healthy lifestyle for 2+ years. Always wanted to get into strength training - F2L guided me towards achieving my goals!"</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #06A77D, #78C800); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">RD</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Raj D.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Personal Training Client</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"I joined F2L in 2021 - easily the best decision I've made for my physical and mental health. Madhya could have suggested PT for more money, but recommended group training instead. I really enjoy it and have seen amazing progress!"</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #9D4EDD, #C77DFF); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">PR</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Priyanka R.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">40DC Participant</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"The 40 Days Challenge is a great way to get started on a new way of life. These 40 days showed me it's possible to change my life. F2L is outstanding - clean, modern facility with professional, friendly trainers!"</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" style="background: var(--light); border-radius: 20px; padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s ease; border: 2px solid transparent;">
+                    <div style="position: absolute; top: -20px; right: 20px; font-size: 6rem; color: var(--primary); opacity: 0.1; font-family: Georgia, serif;">"</div>
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">
+                        <div style="width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, #D62828, #F77F00); display: flex; align-items: center; justify-content: center; border: 3px solid var(--primary); font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: white; font-weight: bold;">MT</div>
+                        <div>
+                            <div style="font-weight: 700; color: var(--dark); font-size: 1.1rem;">Mark T.</div>
+                            <div style="color: var(--text-light); font-size: 0.9rem;">Strength Training</div>
+                        </div>
+                    </div>
+                    <p style="color: var(--text); line-height: 1.8; margin-bottom: 1rem; font-size: 1.05rem;">"The trainers are amazing and highly skilled. The environment is so motivating and positive. I absolutely love going to the gym and I'm always grateful for the excellent service. This place truly feels like family!"</p>
+                    <div style="display: flex; gap: 0.25rem; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; gap: 0.25rem;">
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                            <i class="fas fa-star" style="color: var(--accent);"></i>
+                        </div>
+                        <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.25rem;"><i class="fas fa-star"></i> Google Review</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews Callout -->
+    <section style="padding: 4rem 2rem; background: linear-gradient(135deg, var(--dark) 0%, var(--charcoal) 100%); position: relative; overflow: hidden;">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&h=400&fit=crop&q=80'); background-size: cover; background-position: center; opacity: 0.08;"></div>
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center; position: relative; z-index: 1;">
+            <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" style="text-decoration: none; display: inline-flex; align-items: center; gap: 1rem; background: rgba(255, 255, 255, 0.1); padding: 1rem 2.5rem; border-radius: 60px; margin-bottom: 2rem; backdrop-filter: blur(10px); transition: all 0.3s ease;">
+                <i class="fas fa-star" style="color: var(--accent); font-size: 2rem;"></i>
+                <div style="display: flex; gap: 0.3rem;">
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <i class="fas fa-star" style="color: var(--accent); font-size: 1.5rem;"></i>
+                </div>
+                <div style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--white); line-height: 1;">5.0</div>
+            </a>
+            <h3 style="font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--white); margin-bottom: 1rem; letter-spacing: 3px;">Rated 5 Stars on Google</h3>
+            <p style="font-size: 1.3rem; color: rgba(255, 255, 255, 0.9); max-width: 700px; margin: 0 auto 2.5rem; line-height: 1.7;">"Best decision for my physical and mental health" • "This gym has completely transformed me" • "One of the best coaches I've ever encountered"</p>
+            <a href="https://share.google/UxmO4cdv22Gdy7D9Q" target="_blank" class="btn btn-primary" style="background: var(--white); color: var(--primary); box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);">
+                <i class="fas fa-star"></i> Leave Us A Review
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Ready to Start Your Journey?</h2>
+                <p>Take the first step towards a healthier, stronger you. Join the F2L family today and experience fitness that feels like home.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt contact-item-icon"></i>
+                        <div>
+                            <div class="contact-item-label">Location</div>
+                            <div class="contact-item-value">12 Regent Street, Kogarah 2217</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone contact-item-icon"></i>
+                        <div>
+                            <div class="contact-item-label">Phone</div>
+                            <div class="contact-item-value">0404 504 530</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope contact-item-icon"></i>
+                        <div>
+                            <div class="contact-item-label">Email</div>
+                            <div class="contact-item-value">madhya@f2l.com.au</div>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock contact-item-icon"></i>
+                        <div>
+                            <div class="contact-item-label">Hours</div>
+                            <div class="contact-item-value">Mon-Fri: 5:30am-10:30am, 6pm-8pm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3 id="contact-form-title">Get Started Today</h3>
+                
+                <!-- Success Message -->
+                <div id="successMessage" style="display: none; background: linear-gradient(135deg, #06A77D, #78C800); color: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-check-circle" style="font-size: 3rem; margin-bottom: 0.5rem;"></i>
+                    <h4 style="margin: 0 0 0.5rem 0; font-size: 1.3rem; color: white;">Thank You! 🎉</h4>
+                    <p style="margin: 0; font-size: 1rem; opacity: 0.95;">We've received your message. Someone from our team will be in touch within 2 business days.</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" style="display: none; background: #E63946; color: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-exclamation-circle" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                    <p style="margin: 0;">Oops! Something went wrong. Please try again or call us at 0404 504 530.</p>
+                </div>
+
+                <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                    <!-- Web3Forms Access Key - Replace with your own -->
+                    <input type="hidden" name="access_key" value="3d313dcb-fdb4-46ab-9c2e-db1a6b70b367">
+                    
+                    <!-- Optional: Subject -->
+                    <input type="hidden" name="subject" value="New F2L Lead from Website">
+                    
+                    <!-- Optional: Redirect (we'll handle with JS instead) -->
+                    <input type="hidden" name="redirect" value="false">
+                    
+                    <!-- Custom Fields -->
+                    <input type="hidden" name="request_type" id="requestType" value="general">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="0400 000 000">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tell us about your goals</label>
+                        <textarea id="message" name="message" placeholder="What are you looking to achieve?"></textarea>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>F2L</h3>
+                <p>Where Fitness Feels Like Family. Join our community-driven gym in Kogarah and transform your life with expert coaching and support.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/functional2live/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/functional2live/" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Programs</h4>
+                <ul>
+                    <li><a href="#programs">Group Training</a></li>
+                    <li><a href="#programs">BoxFit Elite</a></li>
+                    <li><a href="#programs">Mat Pilates</a></li>
+                    <li><a href="#programs">Yoga Classes</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:0404504530">0404 504 530</a></li>
+                    <li><a href="mailto:madhya@f2l.com.au">madhya@f2l.com.au</a></li>
+                    <li>12 Regent St, Kogarah</li>
+                    <li>Sydney, NSW 2217</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Functional 2 Live. All rights reserved. | Est. 2014</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/61404504530?text=Hi%20F2L!%20I'm%20interested%20in%20learning%20more%20about%20your%20gym" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat with us</span>
+    </a>
+
+    <!-- Sticky CTA Bar -->
+    <div class="sticky-cta" id="stickyCta">
+        <div class="sticky-cta-content">
+            <div class="sticky-cta-text">
+                Ready to Transform Your Life?
+                <small>Join 1,500+ members who chose F2L</small>
+            </div>
+            <a href="#contact" onclick="scrollToContact(event)" class="btn btn-primary" style="background: var(--white); color: var(--primary); white-space: nowrap;">
+                <i class="fas fa-fire"></i> Start Free Trial
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const nav = document.getElementById('nav');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking nav links
+        const navLinks = nav.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollToTop = document.getElementById('scrollToTop');
+        const stickyCta = document.getElementById('stickyCta');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+
+            // Show sticky CTA after scrolling past hero
+            if (window.pageYOffset > 800) {
+                stickyCta.classList.add('visible');
+                scrollToTop.classList.add('with-sticky');
+            } else {
+                stickyCta.classList.remove('visible');
+                scrollToTop.classList.remove('with-sticky');
+            }
+        });
+
+        scrollToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Add animation to sections
+        document.querySelectorAll('.about-content, .program-card, .testimonial-card, .gallery-item, .schedule-day').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Counter animation for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 30);
+        };
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    const text = statNumber.textContent;
+                    const number = parseInt(text.replace(/\D/g, ''));
+                    if (!isNaN(number)) {
+                        animateCounter(statNumber, number);
+                        entry.target.classList.add('counted');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            statsObserver.observe(card);
+        });
+
+        // Add hover effect to program cards
+        document.querySelectorAll('.program-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Handle Goal Sheet CTA and Event Registration
+        function scrollToContact(e) {
+            e.preventDefault();
+            const contactSection = document.getElementById('contact');
+            const formTitle = document.getElementById('contact-form-title');
+            const requestType = document.getElementById('requestType');
+            const messageField = document.getElementById('message');
+            
+            // Get the button text to determine context
+            const buttonText = e.target.textContent || e.target.innerText;
+            
+            // Update form based on which button was clicked
+            if (buttonText.includes('Goal Sheet') || buttonText.includes('Download')) {
+                if (formTitle) formTitle.textContent = '📋 Get Your Free Fitness Goal Sheet';
+                if (requestType) requestType.value = 'goal_sheet_download';
+                if (messageField) messageField.placeholder = 'Tell us about your fitness goals and we\'ll send you our complete goal tracking system!';
+            } else if (buttonText.includes('Join The Challenge') && !buttonText.includes('Camp')) {
+                if (formTitle) formTitle.textContent = '🔥 Join 40 Days Transformation Challenge';
+                if (requestType) requestType.value = '40_day_challenge';
+                if (messageField) messageField.placeholder = 'Tell us about your transformation goals for the 40-Day Challenge...';
+            } else if (buttonText.includes('Join the Team') || buttonText.includes('Hyrox')) {
+                if (formTitle) formTitle.textContent = '🏃 Join Hyrox Competition Team';
+                if (requestType) requestType.value = 'event_hyrox';
+                if (messageField) messageField.placeholder = 'Tell us about your fitness level and competition experience...';
+            } else if (buttonText.includes('Book Your Scan') || buttonText.includes('Body Scan')) {
+                if (formTitle) formTitle.textContent = '📊 Book Your Body Scan';
+                if (requestType) requestType.value = 'event_body_scan';
+                if (messageField) messageField.placeholder = 'Preferred date and any questions about the body scan...';
+            } else if (buttonText.includes('Join Training') || buttonText.includes('Half Marathon')) {
+                if (formTitle) formTitle.textContent = '🏃‍♀️ Join Half Marathon Training';
+                if (requestType) requestType.value = 'event_half_marathon';
+                if (messageField) messageField.placeholder = 'Tell us about your running experience and goals...';
+            } else if (buttonText.includes('Camp')) {
+                if (formTitle) formTitle.textContent = '🏕️ Join F2L Summer Camp';
+                if (requestType) requestType.value = 'event_summer_camp';
+                if (messageField) messageField.placeholder = 'Any dietary requirements or special requests?';
+            } else if (buttonText.includes('Start Your Journey') || buttonText.includes('Start Free Trial')) {
+                if (formTitle) formTitle.textContent = '🔥 Start Your Free Trial';
+                if (requestType) requestType.value = 'free_trial';
+                if (messageField) messageField.placeholder = 'What are you looking to achieve with F2L?';
+            } else {
+                // Default for any other button
+                if (formTitle) formTitle.textContent = 'Get Started Today';
+                if (requestType) requestType.value = 'general';
+                if (messageField) messageField.placeholder = 'What are you looking to achieve?';
+            }
+            
+            // Scroll to contact form
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        const goalSheetLinks = document.querySelectorAll('a[href="#contact"]');
+        goalSheetLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const linkText = this.textContent;
+                if (linkText.includes('Goal Sheet') || linkText.includes('Download')) {
+                    // Update form for goal sheet request
+                    setTimeout(() => {
+                        const formTitle = document.getElementById('contact-form-title');
+                        const requestType = document.getElementById('requestType');
+                        const messageField = document.getElementById('message');
+                        
+                        if (formTitle) {
+                            formTitle.textContent = '📋 Get Your Free Fitness Goal Sheet';
+                        }
+                        if (requestType) {
+                            requestType.value = 'goal_sheet_download';
+                        }
+                        if (messageField) {
+                            messageField.placeholder = 'Tell us about your fitness goals and we\'ll send you our complete goal tracking system!';
+                        }
+                    }, 100);
+                }
+            });
+        });
+
+        // Handle Form Submission with AJAX
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Disable button and show loading state
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+                // Hide any previous messages
+                successMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+
+                try {
+                    const formData = new FormData(contactForm);
+                    
+                    const response = await fetch('https://api.web3forms.com/submit', {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const data = await response.json();
+
+                    if (data.success) {
+                        // Show success message
+                        successMessage.style.display = 'block';
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Scroll to success message
+                        successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        
+                        // Reset form title if it was changed
+                        const formTitle = document.getElementById('contact-form-title');
+                        const requestType = document.getElementById('requestType');
+                        const messageField = document.getElementById('message');
+                        
+                        setTimeout(() => {
+                            if (formTitle) {
+                                formTitle.textContent = 'Get Started Today';
+                            }
+                            if (requestType) {
+                                requestType.value = 'general';
+                            }
+                            if (messageField) {
+                                messageField.placeholder = 'What are you looking to achieve?';
+                            }
+                        }, 3000);
+
+                        // Hide success message after 10 seconds
+                        setTimeout(() => {
+                            successMessage.style.display = 'none';
+                        }, 10000);
+
+                    } else {
+                        // Show error message
+                        errorMessage.style.display = 'block';
+                        errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                } catch (error) {
+                    // Show error message
+                    errorMessage.style.display = 'block';
+                    errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                // Re-enable button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            });
+        }
+
+        // Handle Event Tabs
+        const eventTabs = document.querySelectorAll('.event-tab');
+        const upcomingContent = document.getElementById('upcoming-content');
+        const pastContent = document.getElementById('past-content');
+
+        eventTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabType = this.getAttribute('data-tab');
+                
+                // Update active tab styling
+                eventTabs.forEach(t => {
+                    t.style.background = 'transparent';
+                    t.style.color = 'var(--primary)';
+                    t.classList.remove('active');
+                });
+                this.style.background = 'var(--primary)';
+                this.style.color = 'var(--white)';
+                this.classList.add('active');
+                
+                // Show/hide content
+                if (tabType === 'upcoming') {
+                    upcomingContent.style.display = 'block';
+                    pastContent.style.display = 'none';
+                } else {
+                    upcomingContent.style.display = 'none';
+                    pastContent.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
